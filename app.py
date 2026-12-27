@@ -1,8 +1,8 @@
 import streamlit as st
+import pandas as pd
 from database import init_db, add_request, update_request_status, update_stock
 from analytics import get_requests_df, get_inventory_df, plot_issues_chart
 import requests
-import pandas as pd
 from streamlit_js_eval import get_geolocation
 
 st.set_page_config(page_title="MediRail Assist", page_icon="🚆", layout="wide")

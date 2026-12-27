@@ -1,8 +1,11 @@
+import os
 import sqlite3
 from datetime import datetime
 
-DB_NAME = "medirail.db"
-
+# Embarko DATA_DIR use karega; local machine par current folder use hoga
+DATA_DIR = os.environ.get("DATA_DIR", ".")
+os.makedirs(DATA_DIR, exist_ok=True)
+DB_NAME = os.path.join(DATA_DIR, "medirail.db")
 
 def get_connection():
     return sqlite3.connect(DB_NAME, check_same_thread=False)
